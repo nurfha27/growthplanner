@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Growth Planner</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#E8DCCB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Planner">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<style>
+:root{--bg:#F5EFE6;--card:#FFFDF8;--soft:#E8DCCB;--ink:#594638;--mut:#8B735E;--acc:#C4B5A5;--fill:#D6C5B3;--btn:#D6C5B3;--btnink:#594638;--leaf:#7A8F5C;
+--serif:Georgia,"Iowan Old Style","Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 110px}
+header{text-align:center;padding:8px 0 16px}
+h1{font:600 1.15rem/1.2 var(--serif);letter-spacing:.14em;margin:0}
+.tag{font:italic .95rem var(--serif);color:var(--mut);margin:4px 0 14px}
+.mnav{display:flex;align-items:center;justify-content:center;gap:10px}
+.mnav input{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--soft);border-radius:12px;padding:8px 10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--acc);border-radius:12px;padding:10px 16px;background:var(--btn);color:var(--btnink);min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--acc)}
+button.sm{padding:6px 10px;min-height:36px;font-size:.85rem}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid var(--mut);outline-offset:2px}
+h2{font:600 1.5rem/1.25 var(--serif);margin:8px 0 12px}
+h3{font:600 1.05rem/1.3 var(--serif);margin:0}
+.card{background:var(--card);border:1px solid var(--soft);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(89,70,56,.08)}
+small,.mut{color:var(--mut);font-size:.85rem}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--fill);border-radius:8px;transition:width .35s}
+.hero{display:flex;align-items:center;gap:18px}
+.ring{width:112px;height:112px;flex:none;position:relative}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 1.5rem var(--serif)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.stat{text-align:center;padding:12px 6px}.stat b{display:block;font:600 1.6rem var(--serif)}
+.quote{font:italic 1.05rem/1.6 var(--serif);text-align:center;color:var(--mut);padding:10px 14px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.strip .mini{flex:none;width:72px;text-align:center}.strip svg{width:72px;height:72px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}.chip{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--soft);border-radius:999px;min-height:40px}.chip.on{background:var(--btn);color:var(--btnink)}
+.hrow{display:flex;gap:14px;align-items:center}.hrow svg{width:84px;height:84px;flex:none}.hm{flex:1;min-width:0}
+.acts{display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:14px}
+.d{position:relative;display:grid;place-items:center;height:42px;border:1px solid var(--soft);border-radius:12px;cursor:pointer;font-size:.85rem;color:var(--mut);user-select:none}
+.d input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.d.on{background:var(--fill);border-color:var(--acc);color:var(--btnink);font-weight:600}.d.on span::after{content:" ✓";font-size:.7rem}
+.msg{font:italic .9rem var(--serif);color:var(--mut);margin:12px 0 0;text-align:center}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:600px){.gg{grid-template-columns:repeat(3,1fr)}}
+.gc{text-align:center;padding:12px}.gc svg{width:100%;max-width:120px;height:auto}.gc h3{font-size:.95rem;min-height:2.6em}
+textarea,input[type=text],select{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:12px;padding:10px}
+textarea{min-height:90px;resize:vertical}label.f{display:block;margin:0 0 6px;font:600 1rem var(--serif)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--soft);display:flex;justify-content:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{border:0;flex:1;max-width:150px;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;font-size:.78rem;padding:6px;border-radius:14px}
+nav button span{font-size:1.2rem;line-height:1}nav button.on{background:var(--soft);color:var(--ink)}
+#modal{position:fixed;inset:0;background:rgba(89,70,56,.4);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.open{display:flex}#modal .box{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}.fld{margin-bottom:12px}
+.empty{text-align:center;color:var(--mut);padding:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>MY GROWTH PLANNER</h1>
+    <p class="tag">Small Steps. Meaningful Growth.</p>
+    <div class="mnav"><button class="ghost sm" data-act="prev" aria-label="Previous month">‹</button><input type="month" id="mp" aria-label="Select month and year"><button class="ghost sm" data-act="next" aria-label="Next month">›</button></div>
+  </header>
+  <main id="main"></main>
+</div>
+<nav id="nav">
+  <button data-tab="home"><span>⌂</span>Home</button>
+  <button data-tab="habits"><span>✓</span>Habits</button>
+  <button data-tab="garden"><span>❀</span>Garden</button>
+  <button data-tab="reflect"><span>✎</span>Reflect</button>
+</nav>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+
+<script>
+var KEY='mgp_v1';
+var CATS=['Spiritual Growth','Personal Growth','Health & Self-Care','Daily Discipline'];
+var PLANTS=['Knowledge','Spiritual','Wisdom','Health','Faith','Gratitude','Discipline','Serenity','Strength','Renewal'];
+var DEF=[[0,'Daily Prayers (Solat 5 Waktu)',1],[0,'Quran Reading',0],[0,'Morning Zikir',7],[0,'Evening Zikir',7],[0,'Tahajjud',4],[0,'Duha Prayer',1],[0,'Daily Gratitude',5],
+[1,'Read a Book',2],[1,'Learn Something New',0],[1,'Study for 15 Minutes',0],[1,'Journal Writing',2],[1,'Improve English',0],
+[2,'Drink Enough Water',3],[2,'Exercise',3],[2,'Sleep Early',9],[2,'Healthy Eating',3],[2,'Self-Care Routine',9],
+[3,'Wake Up Early',6],[3,'Make My Bed',6],[3,'Plan My Day',6],[3,'Reduce Screen Time',8],[3,'Complete Daily Tasks',8]];
+var QS=['What am I most proud of this month?','What positive habits have I developed?','What challenges did I face?','What can I improve next month?','What am I grateful for?'];
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var STAGES=['Seed','Sprouting','Growing','Flourishing','Fully Grown'];
+
+function curYM(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function fresh(){return{ym:curYM(),nid:100,habits:DEF.map(function(h,i){return{id:i+1,cat:h[0],name:h[1],plant:h[2]}}),checks:{},refl:{}}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.habits)return o}}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load(),tab='home',filter=-1;
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dim(){var p=S.ym.split('-');return new Date(+p[0],+p[1],0).getDate()}
+function days(h){return(S.checks[S.ym]&&S.checks[S.ym][h.id])||[]}
+function pct(h){return Math.min(100,Math.round(days(h).length/dim()*100))}
+function stage(p){return p<=0?0:p<=25?1:p<=50?2:p<=75?3:4}
+function label(){var p=S.ym.split('-');return MONTHS[+p[1]-1]+' '+p[0]}
+
+/* ---- plant illustration ---- */
+function plantSVG(st,v){
+  var g=['#7A8F5C','#6B8250','#8A9C6B','#5F7A4B','#7F9460'][v%5];
+  var fl=['#C4B5A5','#E8DCCB','#8B735E','#F5EFE6','#D6C5B3'][v%5];
+  function leaf(x,y,r,s){return '<path d="M0 0C'+4*s+' -'+6*s+' '+4*s+' -'+14*s+' 0 -'+18*s+'C-'+4*s+' -'+14*s+' -'+4*s+' -'+6*s+' 0 0Z" fill="'+g+'" transform="translate('+x+' '+y+') rotate('+r+')"/>'}
+  function stem(d){return '<path d="'+d+'" stroke="'+g+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'}
+  function bloom(x,y,r){var n=5+(v%3),o='';for(var i=0;i<n;i++){var a=i*2*Math.PI/n;o+='<circle cx="'+(x+Math.cos(a)*r).toFixed(1)+'" cy="'+(y+Math.sin(a)*r).toFixed(1)+'" r="'+(r*.75).toFixed(1)+'" fill="'+fl+'" stroke="#8B735E" stroke-width=".6"/>'}return o+'<circle cx="'+x+'" cy="'+y+'" r="'+(r*.6).toFixed(1)+'" fill="#594638"/>'}
+  var s='<svg viewBox="0 0 100 100" role="img" aria-label="Plant at stage '+(st+1)+': '+STAGES[st]+'"><ellipse cx="50" cy="91" rx="34" ry="7" fill="#8B735E"/><ellipse cx="50" cy="88" rx="28" ry="5.5" fill="#594638"/>';
+  if(st==0)s+='<ellipse cx="50" cy="85" rx="4.5" ry="3" fill="#B69A80" stroke="#E8DCCB" stroke-width=".8"/>';
+  if(st==1)s+=stem('M50 88V74')+leaf(50,76,-50,.55)+leaf(50,76,50,.55);
+  if(st==2)s+=stem('M50 88V56')+leaf(50,78,-55,.75)+leaf(50,78,55,.75)+leaf(50,66,-40,.75)+leaf(50,66,40,.75)+leaf(50,57,0,.7);
+  if(st==3)s+=stem('M50 88V40')+stem('M50 72Q38 66 32 54')+stem('M50 62Q62 56 68 46')+leaf(50,80,-60,.85)+leaf(50,80,60,.85)+leaf(50,68,-45,.85)+leaf(50,68,45,.85)+leaf(50,56,-35,.8)+leaf(50,56,35,.8)+leaf(50,41,0,.8)+leaf(32,55,-30,.7)+leaf(68,47,30,.7);
+  if(st==4)s+=stem('M50 88V30')+stem('M50 74Q36 68 28 54')+stem('M50 64Q64 58 72 44')+stem('M50 54Q40 48 36 38')+leaf(50,82,-65,.95)+leaf(50,82,65,.95)+leaf(50,70,-50,.95)+leaf(50,70,50,.95)+leaf(50,58,-40,.9)+leaf(50,58,40,.9)+leaf(28,55,-35,.8)+leaf(72,45,35,.8)+leaf(36,39,-20,.7)+leaf(50,48,30,.7)+bloom(50,24,4.2)+bloom(28,50,2.8)+bloom(72,40,2.8);
+  return s+'</svg>'}
+
+/* ---- views ---- */
+function dayGrid(h){var on=days(h),o='';for(var n=1;n<=dim();n++){var c=on.indexOf(n)>-1;o+='<label class="d'+(c?' on':'')+'"><input type="checkbox" data-h="'+h.id+'" data-d="'+n+'"'+(c?' checked':'')+' aria-label="'+esc(h.name)+' day '+n+'"><span>'+n+'</span></label>'}return o}
+function msg(p){return p>=100?'You did it! Your little seed has fully grown. Keep nurturing yourself.':'Your consistency is helping this little seed grow.'}
+function overall(){var t=0;S.habits.forEach(function(h){t+=days(h).length});var tot=S.habits.length*dim();return tot?Math.round(t/tot*100):0}
+
+function vHome(){
+  var o=overall(),full=S.habits.filter(function(h){return pct(h)>=100}).length,ticks=0;
+  S.habits.forEach(function(h){ticks+=days(h).length});
+  var C=2*Math.PI*46,strip=S.habits.map(function(h){return '<div class="mini">'+plantSVG(stage(pct(h)),h.id)+'<small>'+pct(h)+'%</small></div>'}).join('');
+  var cats=CATS.map(function(c,i){var hs=S.habits.filter(function(h){return h.cat==i});if(!hs.length)return'';var t=0;hs.forEach(function(h){t+=days(h).length});var p=Math.round(t/(hs.length*dim())*100);return '<div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>'+c+'</span><small>'+p+'%</small></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join('');
+  return '<h2>Welcome Back</h2><div class="card hero"><div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="46" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="56" cy="56" r="46" fill="none" stroke="var(--fill)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-o/100)).toFixed(1)+'" transform="rotate(-90 56 56)"/></svg><b>'+o+'%</b></div><div><h3>'+label()+'</h3><p class="mut" style="margin:4px 0 0">Overall monthly progress</p></div></div>'
+  +'<div class="stats"><div class="card stat"><b>'+full+'</b><small>Habits fully grown</small></div><div class="card stat"><b>'+S.habits.length+'</b><small>Habits tracked</small></div><div class="card stat"><b>'+ticks+'</b><small>Days completed</small></div></div>'
+  +'<div class="card quote">Growth takes time. Every little effort matters. Keep showing up for yourself.</div>'
+  +'<div class="card"><h3 style="margin-bottom:10px">Your plants</h3>'+(strip||'<div class="empty">Add a habit to plant your first seed.</div>')+'</div>'.replace('</div>','')
+  +'</div><div class="card"><h3>Monthly summary</h3>'+cats+'<div class="row" style="justify-content:center"><button class="ghost" data-act="reset">Reset this month</button></div></div>'}
+
+function vHabits(){
+  var chips='<button class="chip'+(filter<0?' on':'')+'" data-f="-1">All</button>'+CATS.map(function(c,i){return '<button class="chip'+(filter==i?' on':'')+'" data-f="'+i+'">'+c+'</button>'}).join('');
+  var hs=S.habits.filter(function(h){return filter<0||h.cat==filter});
+  var list=hs.map(function(h){var p=pct(h),d=days(h).length;
+    return '<article class="card"><div class="hrow">'+plantSVG(stage(p),h.id)+'<div class="hm"><h3>'+esc(h.name)+'</h3><small>'+CATS[h.cat]+' · '+PLANTS[h.plant]+' Plant · '+STAGES[stage(p)]+'</small><div class="bar"><i style="width:'+p+'%"></i></div><small>'+d+' of '+dim()+' days · '+p+'%</small></div><div class="acts"><button class="ghost sm" data-edit="'+h.id+'">Edit</button><button class="ghost sm" data-del="'+h.id+'">Delete</button></div></div><div class="grid">'+dayGrid(h)+'</div><p class="msg">'+msg(p)+'</p></article>'}).join('');
+  return '<h2>My Monthly Habits</h2><div class="chips">'+chips+'</div>'+(list||'<div class="empty">No habits here yet.</div>')+'<div class="row" style="justify-content:center"><button data-act="add">Add new habit</button></div>'}
+
+function vGarden(){
+  var c=S.habits.map(function(h){var p=pct(h);return '<div class="card gc">'+plantSVG(stage(p),h.id)+'<h3>'+esc(h.name)+'</h3><div class="bar"><i style="width:'+p+'%"></i></div><small>'+p+'% · '+days(h).length+' of '+dim()+' days</small></div>'}).join('');
+  return '<h2>My Growth Garden</h2><p class="mut" style="margin-top:-6px">'+label()+'</p>'+(c?'<div class="gg">'+c+'</div>':'<div class="empty">Your garden is empty. Add a habit to plant a seed.</div>')}
+
+function vReflect(){
+  var r=S.refl[S.ym]||{};
+  return '<h2>Monthly Reflection</h2><div class="card">'+QS.map(function(q,i){return '<div class="fld"><label class="f" for="q'+i+'">'+q+'</label><textarea id="q'+i+'" data-q="'+i+'" placeholder="Write here…">'+esc(r[i]||'')+'</textarea></div>'}).join('')+'<small>Saved automatically for '+label()+'.</small></div>'}
+
+function render(){
+  document.getElementById('main').innerHTML={home:vHome,habits:vHabits,garden:vGarden,reflect:vReflect}[tab]();
+  document.getElementById('mp').value=S.ym;
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==tab)})}
+
+/* ---- modal ---- */
+function openM(html){document.getElementById('mbox').innerHTML=html;document.getElementById('modal').classList.add('open')}
+function closeM(){document.getElementById('modal').classList.remove('open')}
+function habitForm(h){
+  h=h||{name:'',cat:0,plant:0};
+  openM('<h3>'+(h.id?'Edit habit':'Add new habit')+'</h3><div class="fld" style="margin-top:14px"><label class="f" for="fn">Habit name</label><input type="text" id="fn" maxlength="60" value="'+esc(h.name)+'"></div><div class="fld"><label class="f" for="fc">Category</label><select id="fc">'+CATS.map(function(c,i){return '<option value="'+i+'"'+(i==h.cat?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div><div class="fld"><label class="f" for="fp">Plant</label><select id="fp">'+PLANTS.map(function(c,i){return '<option value="'+i+'"'+(i==h.plant?' selected':'')+'>'+c+' Plant</option>'}).join('')+'</select></div><div class="row"><button class="ghost" data-m="close">Cancel</button><button data-m="save" data-id="'+(h.id||'')+'">Save habit</button></div>');
+  setTimeout(function(){var f=document.getElementById('fn');if(f)f.focus()},50)}
+function confirmM(text,act,id){openM('<h3>Are you sure?</h3><p>'+text+'</p><div class="row"><button class="ghost" data-m="close">Cancel</button><button data-m="'+act+'" data-id="'+(id||'')+'">Confirm</button></div>')}
+
+/* ---- events ---- */
+function rerender(){var y=window.scrollY;render();window.scrollTo(0,y)}
+function shift(n){var p=S.ym.split('-'),d=new Date(+p[0],+p[1]-1+n,1);S.ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');save();render()}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;render();window.scrollTo(0,0);return}
+  if(t.dataset.f){filter=+t.dataset.f;rerender();return}
+  var a=t.dataset.act;
+  if(a=='prev')shift(-1);else if(a=='next')shift(1);else if(a=='add')habitForm();else if(a=='reset')confirmM('This clears every tick and reflection for '+label()+'. Your habits stay.','reset');
+  if(t.dataset.edit){habitForm(S.habits.find(function(h){return h.id==t.dataset.edit}))}
+  if(t.dataset.del){var h=S.habits.find(function(h){return h.id==t.dataset.del});confirmM('Delete “'+esc(h.name)+'” and its plant?','del',h.id)}
+  var m=t.dataset.m;if(!m)return;
+  if(m=='close')closeM();
+  if(m=='save'){var n=document.getElementById('fn').value.trim();if(!n){document.getElementById('fn').focus();return}
+    var cat=+document.getElementById('fc').value,pl=+document.getElementById('fp').value,id=t.dataset.id;
+    if(id){var h2=S.habits.find(function(x){return x.id==id});h2.name=n;h2.cat=cat;h2.plant=pl}else{S.habits.push({id:++S.nid,name:n,cat:cat,plant:pl})}
+    save();closeM();render()}
+  if(m=='del'){var id2=+t.dataset.id;S.habits=S.habits.filter(function(x){return x.id!=id2});for(var k in S.checks)delete S.checks[k][id2];save();closeM();render()}
+  if(m=='reset'){delete S.checks[S.ym];delete S.refl[S.ym];save();closeM();render()}
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id=='mp'){if(t.value){S.ym=t.value;save();render()}return}
+  if(t.dataset.h){var id=+t.dataset.h,d=+t.dataset.d,c=S.checks[S.ym]=S.checks[S.ym]||{},a=c[id]=c[id]||[],i=a.indexOf(d);
+    if(t.checked&&i<0)a.push(d);if(!t.checked&&i>-1)a.splice(i,1);save();rerender()}});
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset.q!==undefined){var r=S.refl[S.ym]=S.refl[S.ym]||{};r[t.dataset.q]=t.value;save()}});
+document.getElementById('modal').addEventListener('click',function(e){if(e.target.id=='modal')closeM()});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')closeM()});
+render();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){})})}
+</script>
+</body>
+</html>
